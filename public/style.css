@@ -1,0 +1,166 @@
+:root {
+  --red: #c1121f;
+  --green: #165b33;
+  --gold: #d4af37;
+}
+
+body {
+  min-height: 100vh;
+  color: #fff;
+  background: radial-gradient(circle at top, #1f7a45, #0b3d22 70%) fixed;
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-family: 'Mountains of Christmas', cursive;
+  color: var(--gold);
+  text-shadow: 0 3px 0 var(--red);
+}
+
+.paper {
+  background: #fffaf0;
+  color: #2b2b2b;
+  border: 4px solid var(--gold);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px #0006;
+}
+
+.nav-pills .nav-link {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.nav-pills .nav-link.active {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-xmas {
+  background: linear-gradient(var(--red), #8f0d17);
+  color: #fff;
+  border: 2px solid var(--gold);
+}
+
+.btn-xmas:hover,
+.btn-xmas:focus-visible {
+  background: var(--green);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.form-control:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 .2rem #d4af3755;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.progress {
+  height: 14px;
+  background: #0007;
+}
+
+.progress-bar {
+  background: var(--gold);
+  transition: width .6s;
+}
+
+.gift-btn {
+  background: none;
+  border: 0;
+  width: min(300px, 80%);
+  cursor: pointer;
+  filter: drop-shadow(0 12px 14px #0008);
+  animation: bob 2.4s ease-in-out infinite;
+  transition: opacity .3s, filter .3s;
+}
+
+.gift-btn.gift-locked {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: grayscale(0.55) drop-shadow(0 8px 10px #0006);
+  animation: none;
+}
+
+.gift-btn:not(.gift-locked):hover {
+  animation: wiggle .5s infinite;
+}
+
+.gift-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  border-radius: 1rem;
+}
+
+.lid {
+  transition: transform .3s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gift-btn:not(.gift-locked):hover .lid,
+.gift-btn:not(.gift-locked):focus-visible .lid {
+  transform: translateY(-16px) rotate(-5deg);
+}
+
+.pick {
+  background: #fff;
+  border-left: 6px solid var(--red);
+  border-right: 6px solid var(--green);
+  padding: .7rem 1rem;
+  margin-bottom: .5rem;
+  border-radius: .5rem;
+  font-size: 1.25rem;
+  animation: pop .5s both;
+}
+
+.flake {
+  position: fixed;
+  top: -20px;
+  color: #fff;
+  opacity: .8;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 0;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

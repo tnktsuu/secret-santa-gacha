@@ -1,0 +1,15 @@
+{
+  "name": "secret-santa",
+  "version": "2.0.0",
+  "description": "Privacy-first multi-group Secret Santa draw web app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
